@@ -233,6 +233,9 @@
             color: var(--navy);
             margin-bottom: 10px;
         }
+        .section-header p {
+            color: var(--text-muted);
+        }
         .services-grid {
             max-width: 1200px;
             margin: 0 auto;
@@ -267,6 +270,95 @@
             font-weight: 700;
             font-size: 0.88rem;
             text-decoration: none;
+        }
+        /* Carrossel Autônomo Responsivo */
+        .gallery-section {
+            padding: 80px 5% 20px;
+            background-color: var(--white);
+        }
+        .gallery-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .carousel-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+        .carousel-track {
+            display: flex;
+            gap: 20px;
+            transition: transform 0.45s ease-in-out;
+        }
+        .slide-card {
+            flex: 0 0 calc(50% - 10px);
+            background-color: var(--bg-light);
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .slide-card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            display: block;
+            background-color: #DCE5F2;
+        }
+        .slide-caption {
+            padding: 14px 16px;
+            font-weight: 700;
+            color: var(--navy);
+            text-align: center;
+            font-size: 0.95rem;
+        }
+        .carousel-btn {
+            position: absolute;
+            top: 42%;
+            transform: translateY(-50%);
+            background-color: var(--navy);
+            color: var(--white);
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            font-weight: 800;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(7, 42, 94, 0.25);
+            transition: background-color 0.2s;
+        }
+        .carousel-btn:hover {
+            background-color: var(--navy-light);
+        }
+        .carousel-prev {
+            left: 12px;
+        }
+        .carousel-next {
+            right: 12px;
+        }
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 18px;
+        }
+        .carousel-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: none;
+            background-color: var(--border-color);
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+        .carousel-dot.active {
+            background-color: var(--navy);
+            transform: scale(1.2);
         }
         .contact-section {
             padding: 80px 5%;
@@ -385,6 +477,11 @@
             .nav-links { display: none; }
             .contact-container { padding: 30px 20px; }
         }
+        @media (max-width: 768px) {
+            .slide-card {
+                flex: 0 0 100%;
+            }
+        }
     </style>
 </head>
 <body>
@@ -409,6 +506,7 @@
         <ul class="nav-links">
             <li><a href="#inicio">Início</a></li>
             <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#bancada">Bancada</a></li>
             <li><a href="#consoles">Consoles</a></li>
             <li><a href="#orcamento" class="btn-nav">Solicitar Orçamento</a></li>
         </ul>
@@ -479,6 +577,55 @@
     </div>
 </section>
 
+<section class="gallery-section" id="bancada">
+    <div class="gallery-container">
+        <div class="section-header">
+            <h3>Serviços Realizados na Bancada</h3>
+            <p>Confira alguns reparos e manutenções feitos aqui na Penha.</p>
+        </div>
+
+        <div class="carousel-wrapper" id="carrossel-servicos" aria-label="Fotos de manutenção de videogames">
+            <button type="button" class="carousel-btn carousel-prev" id="prevBtn" aria-label="Slide anterior">&#10094;</button>
+            <div class="carousel-track" id="carouselTrack">
+                <div class="slide-card">
+                    <img src="img/xbox.jpeg" alt="Limpeza interna e troca de pasta térmica Xbox">
+                    <div class="slide-caption">Limpeza completa e pasta térmica — Xbox</div>
+                </div>
+                <div class="slide-card">
+                    <img src="img/ps4.jpeg" alt="Desbloqueio de PS4">
+                    <div class="slide-caption">Desbloqueio — PlayStation 4</div>
+                </div>
+                <div class="slide-card">
+                    <img src="img/ps4con.jpeg" alt="Troca de analógico com drift em controle">
+                    <div class="slide-caption">Reparo de drift no analógico — Controle</div>
+                </div>
+                <div class="slide-card">
+                    <img src="img/wii.jpeg" alt="Reparo de tela preta - Nintendo Wii">
+                    <div class="slide-caption">Reparo de tela preta - Nintendo Wii</div>
+                </div>
+                <div class="slide-card">
+                    <img src="img/wii2.jpeg" alt="Reparo de drive de disco — Nintendo Wii">
+                    <div class="slide-caption">Reparo de drive de disco — Nintendo Wii</div>
+                </div>
+                <div class="slide-card">
+                    <img src="img/n64.jpeg" alt="Reparo/Troca de CI - Nintendo 64">
+                    <div class="slide-caption">Reparo/Troca de CI - Nintendo 64</div>
+                </div>
+                <div class="slide-card">
+                    <img src="img/n64-2.jpeg" alt="Full Recap - Nintendo 64">
+                    <div class="slide-caption">Full Recap - Nintendo 64</div>
+                </div>
+                <div class="slide-card">
+                    <img src="img/n643.jpeg" alt="Limpeza">
+                    <div class="slide-caption">Limpeza - Nintendo 64</div>
+                </div>
+            </div>
+            <button type="button" class="carousel-btn carousel-next" id="nextBtn" aria-label="Próximo slide">&#10095;</button>
+        </div>
+        <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+</section>
+
 <section class="contact-section" id="orcamento">
     <div class="contact-container">
         <div class="contact-info">
@@ -539,10 +686,109 @@
         const nome = document.getElementById('nome').value;
         const consoleAparelho = document.getElementById('console').value;
         const problema = document.getElementById('problema').value;
-        const mensagem = `Olá Antonio! Vim pelo seu site.\n\n*Nome:* ${nome}\n*Aparelho:* ${consoleAparelho}\n*Problema/Serviço:* ${problema}`;
+        const mensagem = `Olá Antonio! Vim pelo seu site.
+
+*Nome:* ${nome}
+*Aparelho:* ${consoleAparelho}
+*Problema/Serviço:* ${problema}`;
         window.open(`https://wa.me/5521920003982?text=${encodeURIComponent(mensagem)}`, '_blank');
     }
-</script>
 
+    document.addEventListener('DOMContentLoaded', function () {
+        const track = document.getElementById('carouselTrack');
+        const slides = Array.from(track.children);
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const dotsContainer = document.getElementById('carouselDots');
+        let currentIndex = 0;
+        let autoplayTimer;
+
+        function getVisibleCount() {
+            return window.innerWidth <= 768 ? 1 : 2;
+        }
+
+        function getMaxIndex() {
+            return Math.max(0, slides.length - getVisibleCount());
+        }
+
+        function renderDots() {
+            dotsContainer.innerHTML = '';
+            const count = getMaxIndex() + 1;
+            for (let i = 0; i < count; i++) {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'carousel-dot' + (i === currentIndex ? ' active' : '');
+                dot.setAttribute('aria-label', 'Ir para slide ' + (i + 1));
+                dot.addEventListener('click', () => {
+                    goToSlide(i);
+                    resetAutoplay();
+                });
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        function goToSlide(index) {
+            const maxIdx = getMaxIndex();
+            if (index > maxIdx) {
+                currentIndex = 0;
+            } else if (index < 0) {
+                currentIndex = maxIdx;
+            } else {
+                currentIndex = index;
+            }
+
+            const slideWidth = slides[0].getBoundingClientRect().width;
+            const gap = 20;
+            track.style.transform = `translateX(-${currentIndex * (slideWidth + gap)}px)`;
+
+            Array.from(dotsContainer.children).forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === currentIndex);
+            });
+        }
+
+        function startAutoplay() {
+            autoplayTimer = setInterval(() => {
+                goToSlide(currentIndex + 1);
+            }, 4000);
+        }
+
+        function resetAutoplay() {
+            clearInterval(autoplayTimer);
+            startAutoplay();
+        }
+
+        nextBtn.addEventListener('click', () => {
+            goToSlide(currentIndex + 1);
+            resetAutoplay();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            goToSlide(currentIndex - 1);
+            resetAutoplay();
+        });
+
+        let touchStartX = 0;
+        track.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        track.addEventListener('touchend', (e) => {
+            const diff = touchStartX - e.changedTouches[0].screenX;
+            if (Math.abs(diff) > 40) {
+                goToSlide(diff > 0 ? currentIndex + 1 : currentIndex - 1);
+                resetAutoplay();
+            }
+        }, { passive: true });
+
+        window.addEventListener('resize', () => {
+            renderDots();
+            goToSlide(currentIndex);
+        });
+
+        renderDots();
+        goToSlide(0);
+        startAutoplay();
+    });
+</script>
 </body>
 </html>
